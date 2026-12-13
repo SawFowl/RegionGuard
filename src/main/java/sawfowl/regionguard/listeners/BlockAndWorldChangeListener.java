@@ -1056,7 +1056,7 @@ public class BlockAndWorldChangeListener extends ManagementEvents {
 		if(System.currentTimeMillis() - (getPositions(player).secondaryLastTime + 200) < 0) return true;
 		player.sendMessage(getEvents(player).getRegion().getWandInfo().getType(region));
 		player.sendMessage(getEvents(player).getRegion().getWandInfo().getOwner(region));
-		if(!region.isGlobal()) plugin.getAPI().getWorldEditCUIAPI().visualizeRegion(region, player, true, false);
+		if(!region.isGlobal()) plugin.getAPI().getWorldEditCUIAPI().visualizeRegion(region, player, false, false);
 		getPositions(player).secondaryLastTime = System.currentTimeMillis();
 		return true;
 	}

@@ -12,8 +12,8 @@ import sawfowl.commandpack.api.network.packets.RawPacket;
 import sawfowl.regionguard.RegionGuard;
 import sawfowl.regionguard.api.data.Cuboid;
 import sawfowl.regionguard.api.data.Region;
+import sawfowl.regionguard.api.events.WorldEditCUIEvent;
 import sawfowl.regionguard.api.worldedit.CUIUser;
-import sawfowl.regionguard.implementsapi.worldedit.cui.events.CUIEvent;
 
 public class CUIUserImpl implements CUIUser {
 
@@ -36,11 +36,12 @@ public class CUIUserImpl implements CUIUser {
 		playerUUID = uuid;
 	}
 
-	public void dispatchCUIEvent(CUIEvent event) {
-		if(!isSupportCUI()) return;
-		getPlayer().ifPresent(player -> {
-			if(event.getParameters().length > 0) RawPacket.of(cuiChannel, event.getTypeId() + "|" + StringUtil.joinString(event.getParameters(), "|")).sendTo(player);
-		});
+	public void dispatchCUIEvent(WorldEditCUIEvent event) {
+		if(isSupportCUI()) {
+			getPlayer().ifPresent(player -> {
+				if(event.getParameters().length > 0) RawPacket.of(cuiChannel, event.getTypeId() + "|" + StringUtil.joinString(event.getParameters(), "|")).sendTo(player);
+			});
+		} else Sponge.eventManager().post(event);
 	}
 
 	public Optional<ServerPlayer> getPlayer() {

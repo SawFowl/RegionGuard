@@ -90,10 +90,20 @@ public class FileStorage implements WorkData {
 	@Override
 	public void save(Region region) {
 		checkWorldsFolder();
-		var reference = createRegionConfig(region.isGlobal() ? plugin.getConfigDir().resolve("Worlds" + File.separator + region.getWorldKey().asString().replace(":", "-") + File.separator + "WorldRegion.conf") : plugin.getConfigDir().resolve(
+		var reference = createRegionConfig(
+			region.isGlobal() ?
+			plugin.getConfigDir().resolve("Worlds" + File.separator + region.getWorldKey().asString().replace(":", "-"))
+			:
+			plugin.getConfigDir().resolve(
 				"Worlds" + File.separator + 
 				region.getWorldKey().asString().replace(":", "-")
-				+ File.separator + "Regions"), region.getUniqueId().toString());
+				+ File.separator + "Regions"
+			),
+			region.isGlobal() ?
+			"WorldRegion.conf"
+			:
+			region.getUniqueId().toString()
+		);
 		reference.save(region);
 	}
 
@@ -174,8 +184,8 @@ public class FileStorage implements WorkData {
 		if(!plugin.getConfigDir().resolve("Worlds").toFile().exists()) plugin.getConfigDir().resolve("Worlds").toFile().mkdir();
 	}
 
-	private ReferencedConfig<Region> createRegionConfig(Path path, String region) {
-		return ConfigurationService.getInstance().createReferencedConfig(plugin.getPluginContainer(), Region.class).setItemStackSerializerType(ItemStackSerializerType.JSON).setPath(path).setName(region).setType(ConfigTypes.HOCON).addSerializers(RegionSerializerCollection.COLLETCTION).build();
+	private ReferencedConfig<Region> createRegionConfig(Path path, String fileName) {
+		return ConfigurationService.getInstance().createReferencedConfig(plugin.getPluginContainer(), Region.class).setItemStackSerializerType(ItemStackSerializerType.JSON).setPath(path).setName(fileName).setType(ConfigTypes.HOCON).addSerializers(RegionSerializerCollection.COLLETCTION).build();
 	}
 
 	private ReferencedConfig<Region> createRegionConfig(File file) {

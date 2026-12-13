@@ -78,7 +78,7 @@ import sawfowl.regionguard.commands.child.limits.Buy;
 import sawfowl.regionguard.commands.child.limits.Sell;
 import sawfowl.regionguard.configure.MySQL;
 import sawfowl.regionguard.configure.WorkData;
-import sawfowl.regionguard.configure.configs.CuiConfig;
+import sawfowl.regionguard.configure.configs.ICuiConfig;
 import sawfowl.regionguard.configure.configs.DefaultFlags;
 import sawfowl.regionguard.configure.configs.MainConfig;
 import sawfowl.regionguard.configure.locales.AbstractLocale;
@@ -141,7 +141,7 @@ public class RegionGuard {
 	private boolean loaded = false;
 	private ReferencedConfig<MainConfig> mainConfig;
 	private ReferencedConfig<DefaultFlags> flagsConfig;
-	private ReferencedConfig<CuiConfig> cuiConfig;
+	private ReferencedConfig<ICuiConfig> cuiConfig;
 
 	public static RegionGuard getInstance() {
 		return instance;
@@ -191,7 +191,7 @@ public class RegionGuard {
 		return flagsConfig.get();
 	}
 
-	public CuiConfig getCuiConfig() {
+	public ICuiConfig getCuiConfig() {
 		return cuiConfig.get();
 	}
 
@@ -243,7 +243,7 @@ public class RegionGuard {
 		CPBuilders.register(FlagConfig.Builder.class, () -> new FlagConfigImpl().builder());
 		CPBuilders.register(FlagValue.Builder.class, () -> new FlagValueImpl().builder());
 		flagsConfig = ConfigurationService.getInstance().createReferencedConfig(pluginContainer, DefaultFlags.class).setPath(configDirectory).addSerializers(RegionSerializerCollection.COLLETCTION).setItemStackSerializerType(ItemStackSerializerType.JSON).setName("DefaultFlags").setType(ConfigTypes.HOCON).build();
-		cuiConfig = ConfigurationService.getInstance().createReferencedConfig(pluginContainer, CuiConfig.class).setPath(configDirectory).setItemStackSerializerType(ItemStackSerializerType.JSON).setName("CuiSettings").setType(ConfigTypes.HOCON).build();
+		cuiConfig = ConfigurationService.getInstance().createReferencedConfig(pluginContainer, ICuiConfig.class).setPath(configDirectory).setItemStackSerializerType(ItemStackSerializerType.JSON).setName("CuiSettings").setType(ConfigTypes.HOCON).build();
 		commandPack.getCustomPayloadsService().registerChannel(ResourceKey.resolve("worldedit:cui"));
 		commandPack.getCustomPayloadsService().registerRawListener(pluginContainer, ResourceKey.resolve("worldedit:cui"), (player, packet) -> api.getWorldEditCUIAPI().getOrCreateUser(player).handleCUIInitializationMessage(packet.getDataAsString()));
 		api = new Api(instance);

@@ -2,6 +2,7 @@ package sawfowl.regionguard.commands.child;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 import org.spongepowered.api.command.CommandCause;
 import org.spongepowered.api.command.exception.CommandException;
@@ -17,6 +18,7 @@ import sawfowl.commandpack.api.commands.raw.arguments.RawArgumentsMap;
 import sawfowl.localeapi.api.TextUtils;
 import sawfowl.regionguard.Permissions;
 import sawfowl.regionguard.RegionGuard;
+import sawfowl.regionguard.api.data.Region;
 import sawfowl.regionguard.commands.abstractcommands.AbstractPlayerCommand;
 
 public class Clear extends AbstractPlayerCommand {
@@ -29,10 +31,7 @@ public class Clear extends AbstractPlayerCommand {
 	public void process(CommandCause cause, ServerPlayer player, Locale locale, Mutable mutable, RawArgumentsMap args) throws CommandException {
 		plugin.removePlayerPositions(player);
 		plugin.getAPI().getWorldEditCUIAPI().stopVisualDrag(player);
-		plugin.getAPI().getTempRegion(player.uniqueId()).ifPresent(temp -> {
-			plugin.getAPI().getWorldEditCUIAPI().revertVisuals(player, temp.getUniqueId());
-			plugin.getAPI().removeTempRegion(temp);
-		});
+		revertVisuals(player, plugin.getAPI().getTempRegion(player.uniqueId()));
 		player.sendMessage(getCommand(locale).getClear().getSuccess());
 	}
 
@@ -64,6 +63,13 @@ public class Clear extends AbstractPlayerCommand {
 	@Override
 	public List<RawArgument<?>> getArgs() {
 		return null;
+	}
+
+	private void revertVisuals(ServerPlayer player, Optional<Region> optTemp) {
+		if(optTemp.isPresent()) {
+			plugin.getAPI().getWorldEditCUIAPI().revertVisuals(player, optTemp.get().getUniqueId());
+			plugin.getAPI().removeTempRegion(optTemp.get());
+		} else plugin.getAPI().getWorldEditCUIAPI().revertVisuals(player, null);
 	}
 
 }

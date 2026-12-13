@@ -1,6 +1,7 @@
 package sawfowl.regionguard.implementsapi.data;
 
 import org.spongepowered.api.data.persistence.DataContainer;
+import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 
 import com.google.gson.JsonObject;
 
@@ -8,6 +9,7 @@ import sawfowl.regionguard.api.data.ClaimedByPlayer;
 import sawfowl.regionguard.api.data.PlayerData;
 import sawfowl.regionguard.api.data.PlayerLimits;
 
+@ConfigSerializable
 public class PlayerDataImpl implements PlayerData {
 
 	public PlayerDataImpl(){}

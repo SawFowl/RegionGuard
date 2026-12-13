@@ -2,18 +2,29 @@ package sawfowl.regionguard.implementsapi.worldedit.cui.events;
 
 import java.util.UUID;
 
+import org.spongepowered.api.entity.living.player.server.ServerPlayer;
+
+import sawfowl.regionguard.api.data.Region;
+import sawfowl.regionguard.api.events.WorldEditCUIEvent.Clear;
 import sawfowl.regionguard.implementsapi.worldedit.MultiSelectionType;
 
-public class MultiSelectionClearEvent implements CUIEvent {
+public class MultiSelectionClearEvent extends ICUIEvent implements Clear {
 
-	private final String[] parameters;
+	private String[] parameters;
 
-	public MultiSelectionClearEvent() {
-		this.parameters = new String[] {};
+	public MultiSelectionClearEvent(ServerPlayer player) {
+		super(player);
+		parameters = new String[] {};
 	}
 
-	public MultiSelectionClearEvent(UUID uniqueId) {
-		this.parameters = new String[] {uniqueId.toString()};
+	public MultiSelectionClearEvent(ServerPlayer player, Region region) {
+		super(player);
+		this.parameters = new String[] {region.getUniqueId().toString()};
+	}
+
+	public MultiSelectionClearEvent(ServerPlayer player, UUID regionUniqueId) {
+		super(player);
+		this.parameters = new String[] {regionUniqueId.toString()};
 	}
 
 	public String[] getParameters() {

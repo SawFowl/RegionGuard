@@ -8,14 +8,14 @@ import org.spongepowered.math.vector.Vector3i;
 
 import sawfowl.regionguard.api.data.Cuboid;
 import sawfowl.regionguard.api.data.Region;
-import sawfowl.regionguard.implementsapi.worldedit.cui.events.CUIEvent;
+import sawfowl.regionguard.api.events.WorldEditCUIEvent;
 
 public interface CUIUser {
 
 	/**
 	 * Activate the event of displaying the selection boundaries.
 	 */
-	void dispatchCUIEvent(CUIEvent event);
+	void dispatchCUIEvent(WorldEditCUIEvent event);
 
 	/**
 	 * Getting player

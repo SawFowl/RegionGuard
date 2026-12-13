@@ -1,6 +1,6 @@
-package sawfowl.regionguard.configure;
+package sawfowl.regionguard.api.data.config;
 
-public class CuiConfigPaths {
+public class CuiSelections {
 
 	public static final String DEFAULT = "Default";
 	public static final String CLAIM = "Claim";
@@ -9,12 +9,5 @@ public class CuiConfigPaths {
 	public static final String SUBDIVISION = "Subdivision";
 	public static final String TEMP = "Temp";
 	public static final String DRAG = "Drag";
-
-	public static final String FIRST_POSITION = "FirstPosition";
-	public static final String SECOND_POSITION = "SecondPosition";
-	public static final String GRID = "Grid";
-	public static final String EDGE = "Edge";
-
-	public static final String SPACES = "Spaces";
 
 }

@@ -9,23 +9,26 @@ import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.math.vector.Vector3i;
 
 import sawfowl.regionguard.api.data.Region;
+import sawfowl.regionguard.api.data.config.CuiConfig;
 
 public interface WorldEditCUIAPI {
 
-	/**
-	 * Creating or getting a WECui user.
-	 */
-	public CUIUser getOrCreateUser(ServerPlayer player);
+	CuiConfig getCuiConfig();
 
 	/**
 	 * Creating or getting a WECui user.
 	 */
-	public CUIUser getOrCreateUser(UUID uuid);
+	CUIUser getOrCreateUser(ServerPlayer player);
+
+	/**
+	 * Creating or getting a WECui user.
+	 */
+	CUIUser getOrCreateUser(UUID uuid);
 
 	/**
 	 * Removing a WECui user.
 	 */
-	public void removeUser(ServerPlayer player);
+	void removeUser(ServerPlayer player);
 
 	/**
 	 * Display the region boundaries.
@@ -35,7 +38,7 @@ public interface WorldEditCUIAPI {
 	 * @param investigating - checking the region type to change the color of the grid
 	 * @param tempRegion - whether the region is temporary
 	 */
-	public void visualizeRegion(Region region, ServerPlayer player, boolean investigating, boolean tempRegion);
+	void visualizeRegion(Region region, ServerPlayer player, boolean investigating, boolean tempRegion);
 
 	/**
 	 * Display the region boundaries.
@@ -48,7 +51,7 @@ public interface WorldEditCUIAPI {
 	 * @param investigating - checking the region type to change the color of the grid
 	 * @param tempRegion - whether the region is temporary
 	 */
-	public void visualizeRegion(Region region, Vector3i pos1, Vector3i pos2, ServerPlayer player, CUIUser user, boolean investigating, boolean tempRegion);
+	void visualizeRegion(Region region, Vector3i pos1, Vector3i pos2, ServerPlayer player, CUIUser user, boolean investigating, boolean tempRegion);
 
 	/**
 	 * Display borders to multiple regions at the same time.
@@ -57,7 +60,7 @@ public interface WorldEditCUIAPI {
 	 * @param player - the player who needs to display the boundaries of the regions
 	 * @param investigating - checking the region type to change the color of the grid
 	 */
-	public void visualizeRegions(List<Region> regions, ServerPlayer player, boolean investigating);
+	void visualizeRegions(List<Region> regions, ServerPlayer player, boolean investigating);
 
 	/**
 	 * Remove border highlighting.
@@ -65,7 +68,7 @@ public interface WorldEditCUIAPI {
 	 * @param player - target player
 	 * @param regionUniqueId - specify a specific region, if necessary
 	 */
-	public void revertVisuals(ServerPlayer player, UUID regionUniqueId);
+	void revertVisuals(ServerPlayer player, UUID regionUniqueId);
 
 	/**
 	 * Stop the dynamic area selection.
@@ -80,7 +83,7 @@ public interface WorldEditCUIAPI {
 	 * @param player - target player
 	 * @param pos - position from which the selection will take place in the direction of the view
 	 */
-	public void sendVisualDrag(ServerPlayer player, Vector3i pos);
+	void sendVisualDrag(ServerPlayer player, Vector3i pos);
 
 	/**
 	 * Location of the block the player is looking at.
@@ -90,6 +93,6 @@ public interface WorldEditCUIAPI {
 	 * 
 	 * @return @link ServerLocation}
 	 */
-	public Optional<ServerLocation> getTargetBlock(ServerPlayer player, int maxDistance);
+	Optional<ServerLocation> getTargetBlock(ServerPlayer player, int maxDistance);
 
 }

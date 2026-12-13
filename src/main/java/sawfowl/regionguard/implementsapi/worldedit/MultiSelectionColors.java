@@ -2,7 +2,7 @@ package sawfowl.regionguard.implementsapi.worldedit;
 
 import java.util.Map;
 
-import sawfowl.regionguard.configure.CuiConfigPaths;
+import sawfowl.regionguard.api.data.config.CuiSelections;
 
 public class MultiSelectionColors {
 
@@ -18,7 +18,7 @@ public class MultiSelectionColors {
 
 	public static String[] getColors(Map<String, String[]> cuiColors, String type) {
 		if(cuiColors.isEmpty()) return IF_UNSET;
-		if(!cuiColors.containsKey(type)) type = CuiConfigPaths.DEFAULT;
+		if(!cuiColors.containsKey(type)) type = CuiSelections.DEFAULT;
 		if(!cuiColors.containsKey(type)) return IF_UNSET;
 		return cuiColors.get(type);
 	}

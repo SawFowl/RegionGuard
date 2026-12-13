@@ -8,6 +8,7 @@ import sawfowl.regionguard.RegionGuard;
 import sawfowl.regionguard.api.data.ClaimedByPlayer;
 import sawfowl.regionguard.api.data.PlayerData;
 import sawfowl.regionguard.api.data.PlayerLimits;
+import sawfowl.regionguard.implementsapi.worldedit.WorldEditAPI;
 
 public class ClientConnectionListener {
 
@@ -24,6 +25,18 @@ public class ClientConnectionListener {
 		if(plugin.getAPI().getPlayerData(event.player().uniqueId()).isPresent()) return;
 		plugin.getAPI().setPlayerData(player.uniqueId(), PlayerData.of(PlayerLimits.zero(), ClaimedByPlayer.of(plugin.getAPI().getClaimedBlocks(player), plugin.getAPI().getClaimedRegions(player))));
 		plugin.getAPI().updatePlayerData(player);
+	}
+
+	@Listener
+	public void onLeave(ServerSideConnectionEvent.Leave event) {
+		((WorldEditAPI) plugin.getAPI().getWorldEditCUIAPI()).clearDispatchedRegions(event.profile().uniqueId());
+	}
+
+	@Listener
+	public void onDisconnect(ServerSideConnectionEvent.Disconnect event) {
+		event.profile().ifPresent(profile -> {
+			((WorldEditAPI) plugin.getAPI().getWorldEditCUIAPI()).clearDispatchedRegions(profile.uniqueId());
+		});
 	}
 
 }
