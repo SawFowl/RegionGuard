@@ -1,6 +1,7 @@
 package sawfowl.regionguard.api.events;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Event;
@@ -24,7 +25,15 @@ public interface WorldEditCUIEvent extends Event {
 	/**
 	 * The event of cleaning all selections.
 	 */
-	interface Clear extends WorldEditCUIEvent {}
+	interface Clear extends WorldEditCUIEvent {
+
+		/**
+		 * It may contain the UUID of the region for which an attempt is being made to cancel the display of the area.<br>
+		 * If it is empty, an attempt is made to cancel the display of the dynamic selection area.
+		 */
+		Optional<UUID> getRegionUniqueId();
+
+	}
 
 	/**
 	 * The event of position selection.
